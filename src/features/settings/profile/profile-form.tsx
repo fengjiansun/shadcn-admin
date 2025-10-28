@@ -23,6 +23,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { AddressSelector } from '@/features/components/address-selector'
 
 const profileFormSchema = z.object({
   username: z
@@ -36,6 +37,13 @@ const profileFormSchema = z.object({
         : undefined,
   }),
   bio: z.string().max(160).min(4),
+  location: z
+    .object({
+      province: z.string().optional(),
+      city: z.string().optional(),
+      district: z.string().optional()
+    })
+    .optional(),
   urls: z
     .array(
       z.object({
@@ -50,6 +58,7 @@ type ProfileFormValues = z.infer<typeof profileFormSchema>
 // This can come from your database or API.
 const defaultValues: Partial<ProfileFormValues> = {
   bio: 'I own a computer.',
+  location: undefined,
   urls: [
     { value: 'https://shadcn.com' },
     { value: 'http://twitter.com/shadcn' },
@@ -170,6 +179,25 @@ export function ProfileForm() {
             Add URL
           </Button>
         </div>
+
+        <FormField
+          control={form.control}
+          name='location'
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>所在地</FormLabel>
+              <AddressSelector
+                onChange={(address) => {
+                  field.onChange(address || undefined)
+                }}
+                defaultAddress={field.value || undefined}
+              />
+              <FormDescription>
+                选择您所在的省市区信息
+              </FormDescription>
+            </FormItem>
+          )}
+        />
         <Button type='submit'>Update profile</Button>
       </form>
     </Form>
