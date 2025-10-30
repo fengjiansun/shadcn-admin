@@ -73,7 +73,7 @@ export const AddressSelector: React.FC<AddressSelectorProps> = ({
     } else {
       onChange(null);
     }
-  }, [selectedProvince, selectedCity, selectedDistrict]);
+  }, [selectedProvince, selectedCity, selectedDistrict, onChange]);
 
   // 完整地址回显
   const fullAddress = [selectedProvince, selectedCity, selectedDistrict]
